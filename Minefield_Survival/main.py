@@ -166,7 +166,7 @@ class Mine(pygame.sprite.Sprite):
         if self.hp <= 0:
             self.detonate()
     def detonate(self):
-       
+        exp_sound.play()
         damage_jugadores(self,jugadores,150)
         explosion = Explosion(self.rect.center)
         negro = Negro(self.rect.centerx,self.rect.bottom)
@@ -248,6 +248,9 @@ for i in range(26):
     img.set_colorkey(WHITE)
     #img_scale = pygame.transform.scale(img, (70,70))
     explosion_anim.append(img)
+
+exp_sound = pygame.mixer.Sound("sound/exp.wav")
+walk_sound = pygame.mixer.Sound("sound/walk.wav")
 
 
 all_sprites = pygame.sprite.Group()
